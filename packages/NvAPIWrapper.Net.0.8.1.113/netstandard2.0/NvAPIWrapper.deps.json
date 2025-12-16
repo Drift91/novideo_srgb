@@ -7,7 +7,7 @@
   "targets": {
     ".NETStandard,Version=v2.0": {},
     ".NETStandard,Version=v2.0/": {
-      "NvAPIWrapper/0.8.1.112": {
+      "NvAPIWrapper/0.8.1.113": {
         "dependencies": {
           "MSBump": "2.3.2",
           "NETStandard.Library": "2.0.3"
@@ -26,7 +26,7 @@
     }
   },
   "libraries": {
-    "NvAPIWrapper/0.8.1.112": {
+    "NvAPIWrapper/0.8.1.113": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

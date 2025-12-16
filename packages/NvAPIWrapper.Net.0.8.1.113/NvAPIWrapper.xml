@@ -13617,6 +13617,21 @@
                 Graphics Double Data Rate 5X Synchronous Dynamic Random-Access Memory
             </summary>
         </member>
+        <member name="F:NvAPIWrapper.Native.GPU.GPUMemoryType.GDDR6">
+            <summary>
+                Graphics Double Data Rate 6 Synchronous Dynamic Random-Access Memory
+            </summary>
+        </member>
+        <member name="F:NvAPIWrapper.Native.GPU.GPUMemoryType.GDDR6X">
+            <summary>
+                Graphics Double Data Rate 6X Synchronous Dynamic Random-Access Memory
+            </summary>
+        </member>
+        <member name="F:NvAPIWrapper.Native.GPU.GPUMemoryType.GDDR7">
+            <summary>
+                Graphics Double Data Rate 7X Synchronous Dynamic Random-Access Memory
+            </summary>
+        </member>
         <member name="T:NvAPIWrapper.Native.GPU.GPUType">
             <summary>
                 Possible GPU types
