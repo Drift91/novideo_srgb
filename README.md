@@ -1,4 +1,4 @@
-## [Download latest release](https://github.com/ledoge/novideo_srgb/releases/latest/download/release.zip)
+## [Download latest release](https://github.com/batesowe/novideo_srgb/releases/latest/download/release.zip)
 
 # About
 
