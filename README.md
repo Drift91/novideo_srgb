@@ -1,5 +1,8 @@
 # About this FORK:
-This is a fork of [ShrimpDuck's novideo_srgb](https://github.com/ShrimpDuck/novideo_srgb) and contains all his fixes and Quality of Life edits, but this also contains [Camelfert's commits](https://github.com/camelfert/novideo_srgb) that prevent displaying an error popup when clamping an HDR monitor. It also contains [batesowe's](https://github.com/batesowe/novideo_srgb/) latest fixes   
+This is a fork of [ShrimpDuck's novideo_srgb](https://github.com/ShrimpDuck/novideo_srgb) and contains
+* all his fixes and Quality of Life edits
+* [Camelfert's commits](https://github.com/camelfert/novideo_srgb) that prevent displaying an error popup when clamping an HDR monitor
+* [batesowe's](https://github.com/batesowe/novideo_srgb/) latest fixes to have it clamp correctly with Nvidia's latest drivers   
 
 
 ***FINALLY no more annoying popups!***
