@@ -63,8 +63,8 @@
       <HintPath>..\packages\EDIDParser.1.2.5.4\lib\net45\EDIDParser.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="NvAPIWrapper">
-      <HintPath>..\packages\NvAPIWrapper.Net.0.8.1.113\netstandard2.0\NvAPIWrapper.dll</HintPath>
+    <Reference Include="NvAPIWrapper, Version=0.8.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\LLT.NvAPIWrapper.Net.0.8.2\lib\netstandard2.0\NvAPIWrapper.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System" />
