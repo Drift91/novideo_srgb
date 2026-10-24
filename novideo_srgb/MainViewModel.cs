@@ -96,7 +96,13 @@ namespace novideo_srgb
                         (double)settings.Attribute("custom_gamma"),
                         (double)settings.Attribute("custom_percentage"),
                         (int)settings.Attribute("target"),
-                        (bool)settings.Attribute("disable_optimization"));
+                        (bool)settings.Attribute("disable_optimization"),
+                        (double?)settings.Attribute("red_scaler") ?? 100,
+                        (double?)settings.Attribute("green_scaler") ?? 100,
+                        (double?)settings.Attribute("blue_scaler") ?? 100,
+                        (bool?)settings.Attribute("linear_scale_space") ?? false,
+                        (int?)settings.Attribute("custom_contrast") ?? 1500,
+                        (bool?)settings.Attribute("custom_contrast_set") ?? false);
                 }
                 else
                 {
@@ -127,6 +133,12 @@ namespace novideo_srgb
         {
             try
             {
+                List<XElement> offlineEntries = null; 
+                if (File.Exists(_configPath))
+                {
+                    List<XElement> config = XElement.Load(_configPath).Descendants("monitor").ToList();
+                    offlineEntries = config.FindAll(x => !Monitors.Any(m => m.Path == (string)x.Attribute("path")));
+                }
                 var xElem = new XElement("monitors",
                     Monitors.Select(x =>
                         new XElement("monitor", new XAttribute("path", x.Path),
@@ -138,7 +150,18 @@ namespace novideo_srgb
                             new XAttribute("custom_gamma", x.CustomGamma),
                             new XAttribute("custom_percentage", x.CustomPercentage),
                             new XAttribute("target", x.Target),
-                            new XAttribute("disable_optimization", x.DisableOptimization))));
+                            new XAttribute("disable_optimization", x.DisableOptimization),
+                            new XAttribute("red_scaler", x.RedScaler),
+                            new XAttribute("green_scaler", x.GreenScaler),
+                            new XAttribute("blue_scaler", x.BlueScaler),
+                            new XAttribute("linear_scale_space", x.LinearScaleSpace),
+                            new XAttribute("custom_contrast", x.CustomContrast),
+                            new XAttribute("custom_contrast_set", x.CustomContrastSet)
+                            )));
+                if (offlineEntries != null)
+                {
+                    xElem.Add(offlineEntries);
+                }
                 xElem.Save(_configPath);
             }
             catch (Exception ex)

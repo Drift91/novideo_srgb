@@ -10,7 +10,7 @@ namespace novideo_srgb
         private readonly double _c;
 
         public unsafe GammaToneCurve(double gamma, double black = 0, double outputOffset = 1, bool relative = false)
-        {
+        {  
             if (black == 0)
             {
                 _gamma = gamma;

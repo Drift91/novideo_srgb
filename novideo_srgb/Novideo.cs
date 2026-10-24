@@ -176,7 +176,13 @@ namespace novideo_srgb
             }
 
             var status = NvAPI_GPU_SetColorSpaceConversion(displayId, ref csc);
-            if (status != 0)
+
+            if (status == -104)
+            {
+                // return here to work around the 531.79 driver regression that causes NVAPI_NOT_SUPPORTED error windows to pop up/spam when going SDR -> HDR
+                return;
+            }
+            else if (status != 0)
             {
                 throw new Exception("NvAPI_GPU_SetColorSpaceConversion failed with error code " + status);
             }
@@ -186,11 +192,12 @@ namespace novideo_srgb
         {
             SetColorSpaceConversion(output, MatrixToColorSpaceConversion(matrix));
         }
+        
 
         public static unsafe void SetColorSpaceConversion(GPUOutput output, ICCMatrixProfile profile,
             Colorimetry.ColorSpace target,
             ToneCurve curve = null,
-            bool disableOptimization = false)
+            bool disableOptimization = false, int contrast = 0)
         {
             var matrix = profile.matrix.Inverse() * Colorimetry.RGBToPCSXYZ(target);
 
@@ -273,8 +280,21 @@ namespace novideo_srgb
                     }
                 }
 
+                if (contrast >= 5)
+                {
+                    gamma[0, 0, 0] = 1.0f / contrast;
+                    gamma[0, 0, 1] = gamma[0, 0, 0];
+                    gamma[0, 0, 2] = gamma[0, 0, 0];
+                }
+
                 var status = NvAPI_GPU_SetColorSpaceConversion(displayId, ref csc);
-                if (status != 0)
+
+                if (status == -104 || status == -180 || status == -188)
+                {
+                    // return here to work around the 531.79 driver regression that causes NVAPI_NOT_SUPPORTED error windows to pop up/spam when going SDR -> HDR
+                    return;
+                }
+                else if (status != 0)
                 {
                     throw new Exception("NvAPI_GPU_SetColorSpaceConversion failed with error code " + status);
                 }
