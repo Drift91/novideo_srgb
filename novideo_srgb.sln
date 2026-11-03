@@ -7,14 +7,14 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "novideo_srgb", "novideo_srg
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
-		Debug|x64 = Debug|x64
-		Release|x64 = Release|x64
+		Debug|AnyCPU = Debug|AnyCPU
+		Release|AnyCPU = Release|AnyCPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{A6A97834-7BE1-474A-B92F-A512DB1D5186}.Debug|x64.ActiveCfg = Debug|x64
-		{A6A97834-7BE1-474A-B92F-A512DB1D5186}.Debug|x64.Build.0 = Debug|x64
-		{A6A97834-7BE1-474A-B92F-A512DB1D5186}.Release|x64.ActiveCfg = Release|x64
-		{A6A97834-7BE1-474A-B92F-A512DB1D5186}.Release|x64.Build.0 = Release|x64
+		{A6A97834-7BE1-474A-B92F-A512DB1D5186}.Debug|AnyCPU.ActiveCfg = Debug|AnyCPU
+		{A6A97834-7BE1-474A-B92F-A512DB1D5186}.Debug|AnyCPU.Build.0 = Debug|AnyCPU
+		{A6A97834-7BE1-474A-B92F-A512DB1D5186}.Release|AnyCPU.ActiveCfg = Release|AnyCPU
+		{A6A97834-7BE1-474A-B92F-A512DB1D5186}.Release|AnyCPU.Build.0 = Release|AnyCPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
